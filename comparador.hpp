@@ -1,3 +1,4 @@
+#pragma once
 #include "clase.hpp"
 #include <iostream>
 using namespace std;

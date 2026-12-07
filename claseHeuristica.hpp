@@ -27,7 +27,7 @@ class HeuristicaManhattan : public Heuristica{
 };
 class HeuristicaHamming : public Heuristica {
     public:
-        int calcular(const Tablero &actual, const Tablero &meta){
+        int calcular(const Tablero &actual, const Tablero &meta) const override {
             int malColocadas=0;
             for(int r=0; r<3; r++){
             for(int c=0; c<3; c++){
@@ -37,6 +37,7 @@ class HeuristicaHamming : public Heuristica {
                 }
             }
         }
-        }
-        string getNombre()const override { return "Hamming (mal Colocadas)";}
+        return malColocadas;
+    }
+    string getNombre()const override { return "Hamming (mal Colocadas)";}
 };

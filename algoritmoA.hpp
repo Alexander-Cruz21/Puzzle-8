@@ -1,3 +1,4 @@
+#pragma once
 #include "clase.hpp"
 #include "claseHeuristica.hpp"
 #include "comparador.hpp"
@@ -47,7 +48,10 @@ public:
                 mejorTableroAlcanzado = actual.estado;
             }
 
-            if (actual.g >= 26) continue;
+            if (actual.estado == meta) {
+                encontrado = true;
+                break;
+            }
 
             int rVacia = actual.estado.getfilaVacia();
             int cVacia = actual.estado.getcolumnaVacia();
