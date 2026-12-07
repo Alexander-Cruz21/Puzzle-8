@@ -128,7 +128,7 @@ public:
         }
         return inversiones;
     }
-    bool tieneSolucion(const Tablero &x){
+    bool tieneSolucion(const Tablero &x)const{
         return (this->contarInversiones()%2)==(x.contarInversiones()%2);
     }
     
