@@ -51,7 +51,36 @@ public:
 
             int rVacia = actual.estado.getfilaVacia();
             int cVacia = actual.estado.getcolumnaVacia();
-
+            for(int d=0; d<4; d++){
+                int nr =rVacia +dr[d];
+                int nc = cVacia + dc[d];
+                if(actual.estado.movValido(nr, nc)){
+                    Tablero sucesor = actual.estado;
+                    sucesor.movPieza(nr,nc);
+                    string claveSucesor = sucesor.serializar();
+                    int nuevoG=actual.g + 1;
+                    if(mejorG.find(claveSucesor)==mejorG.end()||nuevoG<mejorG[claveSucesor]){
+                        mejorG[claveSucesor]=nuevoG;
+                        padre[claveSucesor]= actual.estado;
+                        int nuevoH = heuristica->calcular(sucesor,meta);
+                        listaTableros.push (NodoEstado(sucesor, nuevoG, nuevoH));
+                    }
+                }
+            }
         }
+        Tablero cursor= encontrado ? meta : mejorTableroAlcanzado;
+        stack<Tablero> pilaCamino;
+        pilaCamino.push(cursor);
+        string calveCursor = cursor.serializar();
+        while(padre.find(calveCursor)!=padre.end()){
+            cursor=padre[calveCursor];
+            pilaCamino.push(cursor);
+            calveCursor= cursor.serializar();
+        }
+        while(!pilaCamino.empty()){
+            mov.push_back(pilaCamino.top());
+            pilaCamino.pop();
+        }
+        return mov;
     }
 };
