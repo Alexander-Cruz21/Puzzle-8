@@ -3,10 +3,19 @@
 #include <allegro5/allegro_primitives.h>
 #include <allegro5/allegro_font.h>
 #include <string>
+#include "clase.hpp"
+#include "puntajes.hpp"
 using namespace std;
 
 const int ANCHO_VENTANA = 800;
 const int ALTO_VENTANA = 600;
+enum PantallaDestino{
+    PANTALLA_NINGUNA,
+    PANTALLA_MENU,
+    PANTALLA_MODO_MANUAL,
+    PANTALLA_MODO_INTELIGENTE,
+    PANTALLA_PUNTAJES
+};
 
 struct Boton{
     float x;
@@ -58,3 +67,75 @@ inline void dibujarTablero(const Tablero& tablero, float inicioX, float inicioY,
         }
     }
 }
+class MotorJuego;
+
+class EstadoJuego{
+protected:
+    MotorJuego* motorJuego;
+
+public:
+    EstadoJuego(MotorJuego* motor) : motorJuego(motor) {}
+    virtual ~EstadoJuego() {}
+
+    virtual void manejarEventos(ALLEGRO_EVENT& evento) = 0;
+    virtual void actualizar() = 0;
+    virtual void dibujar(ALLEGRO_FONT* fuenteTexto) = 0;
+};
+
+class MotorJuego{
+private:
+    EstadoJuego* pantallaActual;
+    PantallaDestino pantallaPendiente;
+    GestorPuntajes puntajes;
+    string nombreJugador;
+    bool juego;
+
+public:
+    MotorJuego(): pantallaActual(nullptr), pantallaPendiente(PANTALLA_NINGUNA), nombreJugadorActual("JUGADOR1"), juegoActivo(true) {}
+
+    ~MotorJuego(){
+        if (pantallaActual != nullptr){
+            delete pantallaActual;
+        }
+    }
+
+    void setPantalla(EstadoJuego* nuevaPantalla){
+        if (pantallaActual != nullptr){
+            delete pantallaActual;
+        }
+        pantallaActual = nuevaPantalla;
+        pantallaPendiente = PANTALLA_NINGUNA;
+    }
+
+    void solicitarPantalla(PantallaDestino destino){
+        pantallaPendiente = destino;
+    }
+
+    PantallaDestino getPantallaPendiente()const{
+        return pantallaPendiente;
+    }
+
+    EstadoJuego* getPantallaActual()const{
+        return pantallaActual;
+    }
+
+    GestorPuntajes& getPuntajes(){
+        return puntajes;
+    }
+
+    string getNombreJugador()const{
+        return nombreJugador;
+    }
+
+    void cambiarNombreJugador(const string& nuevoNombre){
+        nombreJugador = nuevoNombre;
+    }
+
+    bool estaActivo()const{
+        return juego;
+    }
+
+    void cerrarJuego(){
+        juego = false;
+    }
+};
