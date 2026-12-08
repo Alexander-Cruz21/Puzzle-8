@@ -47,9 +47,9 @@ public:
                 motorJuego->solicitarPantalla(PANTALLA_MODO_MANUAL);
             } else if (modoInteligente.presionado(clicX, clicY)) {
                 motorJuego->solicitarPantalla(PANTALLA_MODO_INTELIGENTE);
-            } else if (botonTablaPuntajes.presionado(clicX, clicY)) {
+            } else if (tablaPuntajes.presionado(clicX, clicY)) {
                 motorJuego->solicitarPantalla(PANTALLA_PUNTAJES);
-            } else if (botonSalir.presionado(clicX, clicY)) {
+            } else if (salir.presionado(clicX, clicY)) {
                 motorJuego->cerrarJuego();
             }
         }

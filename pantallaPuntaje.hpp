@@ -5,11 +5,11 @@
 
 class PantallaPuntajes : public EstadoJuego {
 private:
-    vector<RegistroJugador> listaPuntajes;
+    vector<registroJugador> listaPuntajes;
     Boton menu;
 public:
     PantallaPuntajes(MotorJuego* motor) : EstadoJuego(motor){
-        listaPuntajes = motorJuego->obtenerGestorPuntajes().cargarPuntajes();
+        listaPuntajes = motorJuego->getPuntajes().cargarPuntajes();
         float centroBotonX = (ANCHO_VENTANA - 220.0f) / 2.0f;
         menu = {centroBotonX, 510, 220, 42, "VOLVER AL MENU"};
     }
@@ -39,12 +39,12 @@ public:
         } else {
             int maximoMostrar = min((int)listaPuntajes.size(), 10);
             for (int indice = 0; indice < maximoMostrar; indice++) {
-                const RegistroJugador& registroActual = listaPuntajes[indice];
+                const registroJugador& registroActual = listaPuntajes[indice];
                 float posicionTextoY = 140.0f + indice * 32.0f;
 
-                string lineaPuntaje = to_string(indice + 1) + ".   " + registroActual.nombreJugador + "   -   " + to_string(registroActual.puntuacionTotal) + " pts   -   " + registroActual.fechaRegistro;
+                string lineaPuntaje = to_string(indice + 1) + ".   " + registroActual.jugador + "   -   " + to_string(registroActual.puntuacionT) + " pts";
                 al_draw_text(fuenteTexto, blanco, centroVentanaX, posicionTextoY, ALLEGRO_ALIGN_CENTRE, lineaPuntaje.c_str());
-            }
+            }.
         }
         menu.dibujar(fuenteTexto);
     }

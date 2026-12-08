@@ -26,7 +26,7 @@ struct Boton{
     string texto;
 
     bool presionado(int clicX, int clicY) const {
-        return clicX >= posicionX && clicX <= posicionX + ancho && clicY >= posicionY && clicY <= posicionY + alto;
+        return clicX >= x && clicX <= x + ancho && clicY >= y && clicY <= y + alto;
     }
 
     void dibujar(ALLEGRO_FONT* fuenteTexto) const {
@@ -36,7 +36,7 @@ struct Boton{
 
         al_draw_filled_rectangle(x, y,x + ancho, y + alto, colorRelleno);
         al_draw_rectangle(x, y,x + ancho, y + alto, colorBorde, 2.0f);
-        al_draw_text(fuenteTexto, colorTextox + ancho / 2.0f, y + (alto / 2.0f) - 4.0f, ALLEGRO_ALIGN_CENTRE, texto.c_str());
+        al_draw_text(fuenteTexto, colorTexto, x + ancho / 2.0f, y + (alto / 2.0f) - 4.0f, ALLEGRO_ALIGN_CENTRE, texto.c_str());
     }
 };
 
@@ -92,7 +92,7 @@ private:
     bool juego;
 
 public:
-    MotorJuego(): pantallaActual(nullptr), pantallaPendiente(PANTALLA_NINGUNA), nombreJugadorActual("JUGADOR1"), juegoActivo(true) {}
+    MotorJuego(): pantallaActual(nullptr), pantallaPendiente(PANTALLA_NINGUNA), nombreJugador("JUGADOR1"), juego(true) {}
 
     ~MotorJuego(){
         if (pantallaActual != nullptr){

@@ -4,7 +4,6 @@
 #include <fstream>
 #include <sstream>
 #include <algorithm>
-#include <ctime>
 using namespace std;
 
 struct registroJugador{

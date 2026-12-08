@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stdlib.h>
 #include <vector>
+#include <string>
 using namespace std;
 
 class Tablero{
