@@ -9,6 +9,7 @@ using namespace std;
 
 const int ANCHO_VENTANA = 800;
 const int ALTO_VENTANA = 600;
+
 enum PantallaDestino{
     PANTALLA_NINGUNA,
     PANTALLA_MENU,
