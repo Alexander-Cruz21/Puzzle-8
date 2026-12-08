@@ -44,7 +44,7 @@ public:
 
                 string lineaPuntaje = to_string(indice + 1) + ".   " + registroActual.jugador + "   -   " + to_string(registroActual.puntuacionT) + " pts";
                 al_draw_text(fuenteTexto, blanco, centroVentanaX, posicionTextoY, ALLEGRO_ALIGN_CENTRE, lineaPuntaje.c_str());
-            }.
+            }
         }
         menu.dibujar(fuenteTexto);
     }
